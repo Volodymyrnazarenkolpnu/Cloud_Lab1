@@ -7,7 +7,7 @@ const queueClient = new QueueClient(process.env.AzureWebJobsStorage, "telemetry-
 
 const ALLOWED_TYPES = ["temperature", "humidity", "light", "camera"];
 
-app.http("queue", {
+app.http("ingest", {
   methods: ["POST"],
   authLevel: "anonymous",
   route: "telemetry",

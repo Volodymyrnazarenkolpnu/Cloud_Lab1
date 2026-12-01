@@ -54,6 +54,11 @@ jobs:
             --name ${{ secrets.WORKER_NAME }} \
             --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
             --image "${{ secrets.ACR_NAME }}.azurecr.io/worker:${{ github.sha }}" 
+
+      - name: Install Functions Dependencies
+        run: |
+          cd ./functions
+          npm install
       
       - name: Deploy Azure Functions
         uses: Azure/functions-action@v1
