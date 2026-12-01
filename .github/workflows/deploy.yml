@@ -54,4 +54,12 @@ jobs:
             --name ${{ secrets.WORKER_NAME }} \
             --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
             --image "${{ secrets.ACR_NAME }}.azurecr.io/worker:${{ github.sha }}" 
+      
+      - name: Deploy Azure Functions
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ secrets.FUNCTION_APP_NAME }}
+          package: './functions'
+          scm-do-build-during-deployment: true
+          enable-oryx-build: true
 

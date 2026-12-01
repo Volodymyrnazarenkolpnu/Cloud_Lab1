@@ -38,6 +38,20 @@ resource "azurerm_application_gateway" "appgw" {
   }
 
   backend_address_pool {
+    name  = "functions-backend-pool"
+    fqdns = [azurerm_function_app_flex_consumption.iot_functions.default_hostname]
+  }
+
+  backend_http_settings {
+    name                                = "functions-http-settings"
+    cookie_based_affinity               = "Disabled"
+    port                                = 443
+    protocol                            = "Https"
+    pick_host_name_from_backend_address = true
+    request_timeout                     = 30
+  }
+
+  backend_address_pool {
     name         = "aca-backend-pool"
     ip_addresses = [azurerm_container_app_environment.env.static_ip_address]
   }
@@ -102,6 +116,13 @@ resource "azurerm_application_gateway" "appgw" {
       paths                      = ["/api/getall", "/api/get/*", "/api/cart", "/api/cart/*", "/api/health"]
       backend_address_pool_name  = "aca-backend-pool"
       backend_http_settings_name = "server-http-settings"
+    }
+
+    path_rule {
+      name                       = "iot-function-routes"
+      paths                      = ["/api/telemetry", "/api/sensors/*", "/api/camera/*"]
+      backend_address_pool_name  = "functions-backend-pool"
+      backend_http_settings_name = "functions-http-settings"
     }
   }
 

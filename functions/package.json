@@ -1,0 +1,16 @@
+{
+  "name": "iot-functions",
+  "version": "1.0.0",
+  "description": "IoT Telemetry Pipeline Functions",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.1",
+    "@azure/storage-queue": "^12.24.0",
+    "@azure/storage-blob": "^12.25.0",
+    "@azure/cosmos": "^4.2.0",
+    "mysql2": "^3.11.0"
+  }
+}

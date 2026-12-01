@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.90"
+      version = "~> 4.0"
     }
   }
 }
@@ -64,6 +64,6 @@ resource "azurerm_storage_account" "sa" {
 
 resource "azurerm_storage_queue" "task_queue" {
   name                 = "order-queue"
-  storage_account_name   = azurerm_storage_account.sa.name
+  storage_account_id   = azurerm_storage_account.sa.id
 }
 

@@ -13,3 +13,15 @@ output "acr_login_server" {
 output "container_app_name" {
   value = azurerm_container_app.app.name
 }
+
+output "iot_functions_name" {
+  value = azurerm_function_app_flex_consumption.iot_functions.name
+}
+
+output "iot_functions_hostname" {
+  value = azurerm_function_app_flex_consumption.iot_functions.default_hostname
+}
+
+output "cosmos_endpoint" {
+  value = azurerm_cosmosdb_account.cosmos.endpoint
+}
