@@ -94,6 +94,7 @@ app.http("getHistory", {
     params.push(limit);
 
     try {
+      const [rows] = await db.execute(sql, params);
       const formattedRows = rows.map((row) => {
         if (row.sensor_type === "camera" && row.blob_url) {
           return { ...row, blob_url: signCameraReadUrl(row.blob_url) };
@@ -102,7 +103,6 @@ app.http("getHistory", {
       });
 
       return { status: 200, jsonBody: formattedRows };
-      const [rows] = await db.execute(sql, params);
       return { status: 200, jsonBody: rows };
     } catch (err) {
       return { status: 500, jsonBody: { error: err.message } };
