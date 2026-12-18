@@ -22,9 +22,8 @@ app.http("getHistory", {
     const source = url.searchParams.get("source") || "mysql";
 
     try {
-      // --- OPTION A: Read Raw History from Cosmos DB (?source=cosmos) ---
       if (source === "cosmos" && cosmosContainer) {
-        let query = `SELECT TOP ${limit} c.sensor_id, c.sensor_type, c.value, c.unit, c.location, c.blob_url, c.measured_at FROM c WHERE c.sensor_id = @sensorId`;
+        let query = `SELECT TOP ${limit} c.sensor_id, c.sensor_type, c["value"], c.unit, c.location, c.blob_url, c.measured_at FROM c WHERE c.sensor_id = @sensorId`;
         const parameters = [{ name: "@sensorId", value: sensorId }];
 
         if (from && !isNaN(Date.parse(from))) {
@@ -39,7 +38,7 @@ app.http("getHistory", {
         query += " ORDER BY c.measured_at DESC";
 
         const { resources } = await cosmosContainer.items
-          .query({ query, parameters }, { partitionKey: sensorId }) // Targets single partition!
+          .query({ query, parameters }, { partitionKey: sensorId })
           .fetchAll();
 
         return { status: 200, jsonBody: resources };
