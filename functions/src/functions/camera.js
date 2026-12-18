@@ -1,3 +1,4 @@
+const { app } = require("@azure/functions");
 const { BlobServiceClient, generateBlobSASQueryParameters, BlobSASPermissions } = require("@azure/storage-blob");
 
 app.http("getCameraUploadUrl", {

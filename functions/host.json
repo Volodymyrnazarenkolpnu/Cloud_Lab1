@@ -8,9 +8,10 @@
       }
     },
     "logLevel": {
-      "default": "Information",
+      "default": "Warning",
       "Function": "Information",
-      "Host.Results": "Information"
+      "Host.Results": "Information",
+      "Azure.Core": "Error"
     }
   },
   "extensionBundle": {
