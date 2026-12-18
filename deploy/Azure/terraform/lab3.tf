@@ -136,6 +136,8 @@ resource "azurerm_function_app_flex_consumption" "iot_functions" {
     "DB_NAME"        = "WEB"
 
     "COSMOS_CONNECTION_STRING" = azurerm_cosmosdb_account.cosmos.primary_sql_connection_string
+
+    "COSMOS_CONNECTION_STRING" = azurerm_cosmosdb_account.cosmos.primary_sql_connection_string
     "CAMERA_STORAGE_ACCOUNT"   = azurerm_storage_account.iot_sa.name
     "CAMERA_STORAGE_KEY"       = azurerm_storage_account.iot_sa.primary_access_key
     "CAMERA_CONTAINER"         = azurerm_storage_container.camera_snapshots.name

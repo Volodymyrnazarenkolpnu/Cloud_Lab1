@@ -1,5 +1,13 @@
 const { app } = require("@azure/functions");
+const { CosmosClient } = require("@azure/cosmos");
 const db = require("../db");
+
+let cosmosContainer = null;
+if (process.env.COSMOS_CONNECTION_STRING) {
+  const cosmosClient = new CosmosClient(process.env.COSMOS_CONNECTION_STRING);
+  cosmosContainer = cosmosClient.database("raw_telemetry").container("measurements");
+}
+
 
 app.storageQueue("processQueue", {
   queueName: "telemetry-queue",
@@ -79,5 +87,21 @@ app.storageQueue("processQueue", {
       data.blob_url || null,
       measuredDate
     ]);
+
+    let cosmosPromise = Promise.resolve();
+    if (cosmosContainer) {
+      const rawDocument = {
+        id: `${data.sensor_id}_${measuredDate.toISOString()}`,
+        sensor_id: String(data.sensor_id),
+        sensor_type: data.sensor_type,
+        value: data.value,
+        unit: data.unit,
+        location: data.location,
+        blob_url: data.blob_url || null,
+        measured_at: measuredDate.toISOString(),
+        message_id: data.message_id || context.invocationId
+      };
+      cosmosPromise = cosmosContainer.items.upsert(rawDocument);
+    }
   }
 });
